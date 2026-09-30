@@ -15,6 +15,7 @@ button{font-family:inherit;background:none;border:none;cursor:pointer}
 .section{padding:var(--sp-9) 0;position:relative}
 .section--tight{padding:var(--sp-7) 0}
 .section--sunken{background:var(--bg-sunken)}
+section[id]{scroll-margin-top:84px}
 
 /* ---------- TOP CHROME ---------- */
 #prog{position:fixed;top:0;left:0;height:2px;background:var(--brand-blue);z-index:200;width:0%;transition:width .1s linear}
@@ -138,8 +139,6 @@ nav.main a:hover{color:var(--brand-bone);background:rgba(255,255,255,.06)}
 .section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,5.5vw,72px);line-height:1.0;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin:14px 0 18px;text-wrap:balance}
 .section-title em{font-style:italic;font-weight:700;color:var(--brand-cobalt)}
 .section-lead{font-family:var(--font-serif);font-size:var(--fs-lg);line-height:1.55;color:var(--fg-2);max-width:680px;text-wrap:pretty}
-.s-num{position:absolute;top:48px;right:24px;font-family:var(--font-display);font-weight:700;font-size:clamp(72px,10vw,140px);color:rgba(14,18,48,.05);letter-spacing:0;line-height:1;user-select:none;pointer-events:none}
-.haes-band .s-num{color:rgba(255,255,255,.05)}
 .s-head{margin-bottom:var(--sp-7);max-width:760px}
 
 /* ---------- VEREIN SPLIT (Über uns) ---------- */
@@ -310,7 +309,7 @@ header.site{z-index:50}
 /* ---------- GALERIE ---------- */
 #ga{overflow:hidden}
 .ga-wrap{position:relative;padding:0 24px}
-.gastrip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding-bottom:14px;scroll-behavior:smooth;touch-action:pan-x;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+.gastrip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding-bottom:14px;scroll-behavior:smooth;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .gastrip::-webkit-scrollbar{display:none}
 .gastrip:active{cursor:grabbing}
 .gi{flex:0 0 clamp(280px,32vw,420px);height:clamp(340px,42vw,520px);scroll-snap-align:start;background:var(--bg-elevated);border:1px solid var(--line);overflow:hidden;position:relative;border-radius:var(--r-3);transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out);box-shadow:var(--shadow-1)}
@@ -324,6 +323,8 @@ header.site{z-index:50}
 .ga-arrow{position:absolute;top:50%;transform:translateY(-50%);background:var(--bg-elevated);border:2px solid var(--haes-navy);color:var(--ink);width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--dur-base) var(--ease-out);z-index:5;font-size:1.4rem;line-height:1;padding:0 0 2px;box-shadow:var(--shadow-2)}
 .ga-arrow:hover{background:var(--brand-blue);color:var(--brand-bone);border-color:var(--haes-navy);transform:translateY(-50%) scale(1.04)}
 .ga-prev{left:8px}.ga-next{right:8px}
+.ga-empty{font-family:var(--font-serif);color:var(--fg-3);padding:40px 16px;text-align:center;width:100%}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ga-hint{font-family:var(--font-ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);text-align:center;margin-top:14px}
 
 /* ---------- FLYER ---------- */
@@ -507,7 +508,6 @@ footer.site::before{content:"";position:absolute;top:0;left:0;right:0;height:6px
   .fo-legal{flex-direction:column;text-align:center;gap:8px}
   .lbnav{display:none}
   #tweaks{bottom:14px;right:14px;left:14px;min-width:auto}
-  .s-num{font-size:64px;top:24px;right:18px}
   .utility .schlachtruf{display:none}
   .utility{font-size:11px}
   .sage-text{font-size:var(--fs-base)}

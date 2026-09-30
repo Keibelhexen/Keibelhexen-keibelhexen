@@ -101,7 +101,7 @@
         <li><a href="#ko">Kontakt</a></li>
       </ul>
     </nav>
-    <button class="hbg" id="hbg" onclick="tmenu()" aria-label="Menü"><span></span><span></span><span></span></button>
+    <button class="hbg" id="hbg" onclick="tmenu()" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -228,7 +228,7 @@
     </div>
 
     <div class="cal-wrap rv">
-      <iframe src="https://calendar.google.com/calendar/embed?src=6c2953e0ff6ef354d5012b37de2db23b833f1e0681712bcda1c41d61093359ad%40group.calendar.google.com&ctz=Europe%2FBerlin&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0" frameborder="0" scrolling="no"></iframe>
+      <iframe src="https://calendar.google.com/calendar/embed?src=6c2953e0ff6ef354d5012b37de2db23b833f1e0681712bcda1c41d61093359ad%40group.calendar.google.com&ctz=Europe%2FBerlin&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0" frameborder="0" scrolling="no" loading="lazy" title="Terminkalender der Keibelhexen"></iframe>
     </div>
     <p class="cal-hint">Klick auf einen Termin für mehr Details</p>
   </div>
@@ -390,9 +390,10 @@
         <p class="ko-aside rv">Fragen, Mitmachen oder einfach Hallo sagen? Wir freuen uns auf deine Nachricht!</p>
       </div>
       <div class="kof rv">
-        <div class="fg"><label for="fN">Name</label><input id="fN" type="text" placeholder="Dein Name"></div>
-        <div class="fg"><label for="fE">E-Mail</label><input id="fE" type="email" placeholder="deine@email.de"></div>
+        <div class="fg"><label for="fN">Name</label><input id="fN" type="text" placeholder="Dein Name" autocomplete="name"></div>
+        <div class="fg"><label for="fE">E-Mail</label><input id="fE" type="email" placeholder="deine@email.de" autocomplete="email" inputmode="email"></div>
         <div class="fg"><label for="fS">Betreff</label><input id="fS" type="text" placeholder="Worum geht's?"></div>
+        <div class="hp-field" aria-hidden="true"><label for="fHoney">Nicht ausfüllen</label><input id="fHoney" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="fg"><label for="fM">Nachricht</label><textarea id="fM" placeholder="Deine Nachricht…"></textarea></div>
         <button class="btn primary" style="width:100%;justify-content:center" onclick="sendMail()">Nachricht senden →</button>
       </div>

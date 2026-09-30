@@ -90,7 +90,8 @@ function injectSvgs(){
 function initConfetti(){
   const wrap = document.getElementById('confetti');
   if(!wrap) return;
-  const isMobile = innerWidth < 700 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(innerWidth < 700 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const isMobile = false;
   // Roughly 1 piece per 4vh of scroll height so it covers the whole page
   const pageVh = Math.max(100, document.documentElement.scrollHeight / innerHeight * 100);
   // Reduced density so text remains easy to read
@@ -210,13 +211,22 @@ const isImg=n=>/\.(jpg|jpeg|png|gif|webp|svg)$/i.test(n);
 const isPdf=n=>/\.pdf$/i.test(n);
 const isVid=n=>/\.(mp4|webm|mov|m4v|ogv)$/i.test(n);
 
+// GitHub erlaubt ohne Login nur 60 API-Aufrufe pro Stunde und IP. Ergebnisse
+// werden daher 30 Min. im Browser gecacht; bei Fehlern greift der alte Cache.
+const GH_CACHE_TTL = 30*60*1000;
 async function ghList(path){
+  const key='kh-gh:'+path;
+  let cached=null;
+  try{cached=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  if(cached && Date.now()-cached.t < GH_CACHE_TTL) return cached.d;
   try{
     const r=await fetch(`${API}/${path}`);
-    if(!r.ok) return [];
+    if(!r.ok) return cached?cached.d:[];
     const d=await r.json();
-    return Array.isArray(d)?d:[];
-  }catch(e){return []}
+    const list=Array.isArray(d)?d.map(f=>({name:f.name,size:f.size})):[];
+    try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:list}))}catch(e){}
+    return list;
+  }catch(e){return cached?cached.d:[]}
 }
 
 function findPersonImage(files, firstName){
@@ -361,6 +371,8 @@ async function loadFromGitHub(){
   }catch(e){
     console.warn('GitHub Fehler:',e.message);
   }
+  dd.galleryDone=true;
+  renderGallery();
   document.getElementById('loader').classList.remove('on');
 }
 
@@ -391,6 +403,10 @@ function renderZirkel(){
 function renderGallery(){
   const s=document.getElementById('gastrip');
   if(!s) return;
+  if(!dd.gallery.length && dd.galleryDone){
+    s.innerHTML='<p class="ga-empty">Die Bilder konnten gerade nicht geladen werden – bitte später nochmal vorbeischauen.</p>';
+    return;
+  }
   if(!dd.gallery.length){
     // Skeleton-Loader: pulsierende Platzhalter während die Bilder von GitHub kommen
     s.innerHTML = Array.from({length:4}).map(()=>'<div class="gi skeleton"><div class="giph"></div></div>').join('');
@@ -446,6 +462,7 @@ function buildLb(){
   requestAnimationFrame(()=>lbGo(lbIdx,false));
   const lb=document.getElementById('lb');
   lb.ontouchstart=e=>{lbTx=e.touches[0].clientX};
+  lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('lbslide'))closeLb()};
   lb.ontouchend  =e=>{const dx=e.changedTouches[0].clientX-lbTx;if(Math.abs(dx)>45)lbMove(dx<0?1:-1)};
 }
 function lbGo(i,anim=true){
@@ -766,6 +783,8 @@ async function sendMail(){
         s=document.getElementById('fS').value.trim(),
         m=document.getElementById('fM').value.trim();
   if(!n||!e||!m){toast('Bitte Name, E-Mail & Nachricht ausfüllen');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('Bitte eine gültige E-Mail-Adresse eingeben');return}
+  if(document.getElementById('fHoney')?.value) return;
   const btn=document.querySelector('.kof .btn');
   const origLabel=btn?btn.textContent:'';
   if(btn){btn.disabled=true;btn.textContent='Wird gesendet…'}
@@ -813,8 +832,10 @@ function toast(msg){
 
 // ─── Menü ────────────────────────────────────
 function tmenu(){
-  document.getElementById('nav').classList.toggle('open');
-  document.getElementById('hbg').classList.toggle('open');
+  const open=document.getElementById('nav').classList.toggle('open');
+  const h=document.getElementById('hbg');
+  h.classList.toggle('open',open);
+  h.setAttribute('aria-expanded',open);
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('.main a')){

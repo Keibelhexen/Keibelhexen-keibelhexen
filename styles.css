@@ -199,11 +199,11 @@ nav.main a:hover{color:var(--brand-bone);background:rgba(255,255,255,.06)}
 @media(prefers-reduced-motion: reduce){.confetti{display:none}}
 @media(max-width: 700px){.confetti{display:none}}
 /* Keep content above the confetti layer */
-.utility,header.site,section,footer.site,#tweaks,#lb,#loader,#prog,#broom-cursor{position:relative;z-index:2}
+.utility,header.site,section,footer.site{position:relative;z-index:2}
 .utility{z-index:51}
 header.site{z-index:50}
 #tweaks{z-index:300}
-#lb{z-index:400}
+#lb{position:fixed;z-index:400}
 #loader{z-index:250}
 #prog{z-index:200}
 #broom-cursor{z-index:9999}
